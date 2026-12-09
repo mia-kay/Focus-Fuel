@@ -46,7 +46,6 @@ function validateGoalPayload(body, isPartial = false) {
   return null;
 }
 
-// POST /api/goals - Create a new study goal
 router.post('/', async (req, res) => {
   const validationError = validateGoalPayload(req.body, false);
   if (validationError) {
@@ -80,7 +79,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-// GET /api/goals - List all study goals (active first, then newest)
 router.get('/', async (req, res) => {
   try {
     const goals = await StudyGoal.find().sort({ isActive: -1, createdAt: -1 });
@@ -91,7 +89,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/goals/:id - Retrieve a single study goal by ID
 router.get('/:id', async (req, res) => {
   if (!isValidObjectId(req.params.id)) {
     return res.status(400).json({ error: 'Invalid study goal ID format.' });
@@ -109,7 +106,6 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// PATCH /api/goals/:id - Update study goal fields or toggle active state
 router.patch('/:id', async (req, res) => {
   if (!isValidObjectId(req.params.id)) {
     return res.status(400).json({ error: 'Invalid study goal ID format.' });
@@ -156,7 +152,6 @@ router.patch('/:id', async (req, res) => {
   }
 });
 
-// DELETE /api/goals/:id - Delete a study goal by ID
 router.delete('/:id', async (req, res) => {
   if (!isValidObjectId(req.params.id)) {
     return res.status(400).json({ error: 'Invalid study goal ID format.' });

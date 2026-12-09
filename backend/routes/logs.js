@@ -4,7 +4,6 @@ const { isValidObjectId } = require('../utils/validation');
 const { computeLogMetrics, validateLogInput } = require('../utils/logHelpers');
 const router = express.Router();
 
-// POST /api/logs - Calculate metrics and save new log
 router.post('/', async (req, res) => {
   const validationError = validateLogInput(req.body);
   if (validationError) {
@@ -38,7 +37,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-// GET /api/logs - Retrieve all logs, newest first
 router.get('/', async (req, res) => {
   try {
     const logs = await StudyLog.find().sort({ createdAt: -1 });
@@ -49,7 +47,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/logs/:id - Retrieve a single log by ID
 router.get('/:id', async (req, res) => {
   if (!isValidObjectId(req.params.id)) {
     return res.status(400).json({ error: 'Invalid study log ID format.' });
@@ -67,7 +64,6 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// DELETE /api/logs/:id - Delete a study log by ID
 router.delete('/:id', async (req, res) => {
   if (!isValidObjectId(req.params.id)) {
     return res.status(400).json({ error: 'Invalid study log ID format.' });

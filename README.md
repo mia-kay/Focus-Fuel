@@ -1,20 +1,182 @@
-**FocusFuel**
+FocusFuel
 
 
 
-FocusFuel is a student productivity application that helps students track their study activities, monitor productivity, and manage study goals.
+FocusFuel is a student productivity application designed to help students track their study activities, monitor their productivity, manage study goals, and maintain a healthy balance between studying and recovery.
 
 
 
-**Backend**
+Live Application: https://focus-fuel-drab.vercel.app/
 
 
 
-The backend is built with Node.js, Express, and MongoDB using Mongoose.
+Backend API: https://focus-fuel-backend-mia.onrender.com/api
 
 
 
-**Installation**
+Features
+
+
+
+Dashboard: View your latest study activity and active study goal.
+
+
+
+Study History: Record, view, and delete study logs.
+
+
+
+Study Goals: Create, update, activate, deactivate, and delete study goals.
+
+
+
+Recommendations: Receive study and recovery recommendations.
+
+
+
+API Integration: Communicate with the backend to store and retrieve records.
+
+
+
+Technologies Used
+
+
+
+Frontend
+
+
+
+React
+
+
+
+Vite
+
+
+
+Tailwind CSS
+
+
+
+Lucide React
+
+
+
+Backend
+
+
+
+Node.js
+
+
+
+Express
+
+
+
+MongoDB
+
+
+
+Mongoose
+
+
+
+Testing and Code Quality
+
+
+
+Jest
+
+
+
+Supertest
+
+
+
+MongoDB Memory Server
+
+
+
+ESLint
+
+
+
+Prettier
+
+
+
+Project Structure
+
+
+
+FocusFuel/
+
+├── backend/
+
+│   ├── models/
+
+│   ├── routes/
+
+│   ├── tests/
+
+│   ├── utils/
+
+│   ├── app.js
+
+│   ├── server.js
+
+│   └── .env.example
+
+├── frontend/
+
+│   ├── public/
+
+│   ├── src/
+
+│   │   ├── components/
+
+│   │   ├── services/
+
+│   │   ├── App.jsx
+
+│   │   ├── index.css
+
+│   │   └── main.jsx
+
+│   └── .env.example
+
+└── README.md
+
+
+
+Installation and Setup
+
+
+
+Prerequisites
+
+
+
+Node.js and npm
+
+
+
+MongoDB connection string
+
+
+
+1\. Clone the Repository
+
+
+
+git clone https://github.com/mia-kay/Focus-Fuel.git
+
+cd Focus-Fuel
+
+
+
+2\. Set Up the Backend
 
 
 
@@ -24,17 +186,19 @@ Navigate to the backend directory:
 
 cd backend
 
-
-
-Install dependencies:
-
-
-
 npm install
 
 
 
-Create a .env file in the backend directory:
+Create your environment file from the example:
+
+
+
+Copy-Item .env.example .env
+
+
+
+Open the .env file and configure the variables:
 
 
 
@@ -44,7 +208,7 @@ PORT=5000
 
 
 
-**Running the Server**
+Replace the MongoDB placeholder with your actual connection string.
 
 
 
@@ -56,19 +220,371 @@ npm start
 
 
 
-The server runs on port 5000 by default.
+The backend runs on:
 
 
 
-**Testing**
+http://localhost:5000
 
 
 
-The backend uses Jest and Supertest for automated testing. MongoDB Memory Server provides an isolated, temporary test database. It starts automatically before the tests and shuts down afterward, ensuring tests do not use the live MongoDB database.
+3\. Set Up the Frontend
 
 
 
-Run all tests:
+Open a second terminal and navigate to the frontend directory:
+
+
+
+cd frontend
+
+npm install
+
+
+
+Create the environment file:
+
+
+
+Copy-Item .env.example .env
+
+
+
+For local development, set the API URL in frontend/.env to:
+
+
+
+VITE\_API\_URL=http://localhost:5000/api
+
+
+
+Start the frontend:
+
+
+
+npm run dev
+
+
+
+Vite will display the local development URL in the terminal.
+
+
+
+API Documentation
+
+
+
+All API endpoints use the /api base path.
+
+
+
+Health Check
+
+
+
+Method
+
+
+
+Endpoint
+
+
+
+Description
+
+
+
+GET
+
+
+
+/api/health
+
+
+
+Checks API and database readiness.
+
+
+
+Study Logs
+
+
+
+Method
+
+
+
+Endpoint
+
+
+
+Description
+
+
+
+Success Status
+
+
+
+POST
+
+
+
+/api/logs
+
+
+
+Creates a study log and calculates its metrics.
+
+
+
+201
+
+
+
+GET
+
+
+
+/api/logs
+
+
+
+Retrieves all study logs, newest first.
+
+
+
+200
+
+
+
+GET
+
+
+
+/api/logs/:id
+
+
+
+Retrieves a study log by ID.
+
+
+
+200
+
+
+
+DELETE
+
+
+
+/api/logs/:id
+
+
+
+Deletes a study log by ID.
+
+
+
+200
+
+
+
+Study Goals
+
+
+
+Method
+
+
+
+Endpoint
+
+
+
+Description
+
+
+
+Success Status
+
+
+
+POST
+
+
+
+/api/goals
+
+
+
+Creates a study goal.
+
+
+
+201
+
+
+
+GET
+
+
+
+/api/goals
+
+
+
+Retrieves all study goals.
+
+
+
+200
+
+
+
+GET
+
+
+
+/api/goals/:id
+
+
+
+Retrieves a study goal by ID.
+
+
+
+200
+
+
+
+PATCH
+
+
+
+/api/goals/:id
+
+
+
+Updates study goal fields or active status.
+
+
+
+200
+
+
+
+DELETE
+
+
+
+/api/goals/:id
+
+
+
+Deletes a study goal by ID.
+
+
+
+200
+
+
+
+Invalid input or IDs may return 400, missing records return 404, and server or database errors may return 500. The health endpoint returns 503 when the database is disconnected.
+
+
+
+Example API Request and Response
+
+
+
+Create a Study Goal
+
+
+
+Method: POST
+
+
+
+Endpoint: /api/goals
+
+
+
+Headers:
+
+
+
+Content-Type: application/json
+
+
+
+Request Body:
+
+
+
+{
+
+&#x20; "title": "Finals Week Balance",
+
+&#x20; "targetStudyHours": 6,
+
+&#x20; "targetSleepHours": 8,
+
+&#x20; "maxStressLevel": 5,
+
+&#x20; "notes": "Take breaks every 90 mins"
+
+}
+
+
+
+Successful Response: HTTP 201 Created
+
+
+
+{
+
+&#x20; "title": "Finals Week Balance",
+
+&#x20; "targetStudyHours": 6,
+
+&#x20; "targetSleepHours": 8,
+
+&#x20; "maxStressLevel": 5,
+
+&#x20; "notes": "Take breaks every 90 mins",
+
+&#x20; "isActive": true,
+
+&#x20; "\_id": "6b1960fb1b9e681c7dcd802a",
+
+&#x20; "createdAt": "2026-12-09T14:08:59.065Z",
+
+&#x20; "updatedAt": "2026-12-09T14:08:59.065Z",
+
+&#x20; "\_\_v": 0
+
+}
+
+
+
+The response shows the saved goal, including its generated ID, timestamps, and default active status.
+
+
+
+Running Tests
+
+
+
+Navigate to the backend directory:
+
+
+
+cd backend
+
+
+
+Run the test suite:
 
 
 
@@ -76,15 +592,11 @@ npm test
 
 
 
+The tests use Jest, Supertest, and MongoDB Memory Server to test API endpoints without requiring a connection to the production database.
+
+
+
 The test suite covers:
-
-
-
-Pure helper functions and input validation.
-
-
-
-API health checks.
 
 
 
@@ -96,51 +608,35 @@ Study goal creation, retrieval, updating, and deletion.
 
 
 
-Invalid inputs and error handling.
+Input validation and error handling.
 
 
 
-Unknown endpoints.
+API health checks.
 
 
 
-**Refactoring**
+Helper function calculations and validation.
 
 
 
-The study-log helper functions (computeLogMetrics and validateLogInput) were moved from routes/logs.js into utils/logHelpers.js. This separates reusable business logic from API route handling.
+Unknown API endpoints.
 
 
 
-**Test Results**
+Latest test result: 19 tests passed.
 
 
 
-Latest test run:
+Code Quality
 
 
 
-Test Suites: 1 passed, 1 total
-
-Tests:       19 passed, 19 total
-
-Snapshots:   0 total
+The backend uses ESLint and Prettier.
 
 
 
-All 19 automated tests passed after the refactoring.
-
-
-
-**Code Quality**
-
-
-
-ESLint is used to identify code issues, while Prettier maintains consistent formatting.
-
-
-
-Run ESLint:
+Check code quality:
 
 
 
@@ -156,7 +652,7 @@ npm run format
 
 
 
-Check formatting without changing files:
+Check formatting:
 
 
 
@@ -164,5 +660,99 @@ npm run format:check
 
 
 
-Both ESLint and Prettier checks passed.
+Production Build
+
+
+
+To create a production build of the frontend:
+
+
+
+cd frontend
+
+npm run build
+
+
+
+To preview the production build locally:
+
+
+
+npm run preview
+
+
+
+Environment Variables
+
+
+
+The application uses the following environment variables:
+
+
+
+Variable
+
+
+
+Location
+
+
+
+Description
+
+
+
+MONGODB\_URI
+
+
+
+Backend
+
+
+
+MongoDB connection string.
+
+
+
+PORT
+
+
+
+Backend
+
+
+
+Port used by the Express server. Defaults to 5000.
+
+
+
+VITE\_API\_URL
+
+
+
+Frontend
+
+
+
+Base URL used to connect to the backend API.
+
+
+
+Never commit actual .env files or expose database credentials.
+
+
+
+Deployment
+
+
+
+Frontend: Vercel
+
+
+
+Backend: Render
+
+
+
+Database: MongoDB Atlas
 

@@ -325,7 +325,6 @@ export default function Dashboard({ latestLog, activeGoal, onSubmitLog, onOpenGo
         </div>
       </div>
 
-      {/* Active Study Goal integration card */}
       <div className="bg-white p-5 rounded-3xl border border-focus-100 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="p-2.5 bg-focus-100 text-focus-600 rounded-2xl">

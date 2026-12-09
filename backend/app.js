@@ -10,7 +10,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// GET /api/health - Verify API and MongoDB readiness
 app.get('/api/health', (req, res) => {
   const dbReady = mongoose.connection.readyState === 1;
   const statusCode = dbReady ? 200 : 503;
@@ -28,7 +27,6 @@ app.get('/api/health', (req, res) => {
 app.use('/api/logs', logsRouter);
 app.use('/api/goals', goalsRouter);
 
-// Fallback for unknown endpoints
 app.use((req, res) => {
   res.status(404).json({ error: 'Endpoint not found.' });
 });
